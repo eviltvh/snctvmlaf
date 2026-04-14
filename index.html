@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNCTVM — Guía de Estética y Diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ═══════════════════════════════════════════════════
+     TOKENS — SNCTVM DESIGN SYSTEM
+  ═══════════════════════════════════════════════════ */
+  :root {
+    /* Base */
+    --color-bg-dark:     #0A0A0A;
+    --color-bg-light:    #FAFAF9;
+    --color-bg-secondary:#F5F5F4;
+
+    /* Text */
+    --color-text-primary: #000000;
+    --color-text-white:   #FAFAF9;
+    --color-text-muted:   #737373;
+    --color-text-disabled:#D4D4D4;
+
+    /* Accents */
+    --color-neon-yellow: #E8FF00;
+    --color-pink-shock:  #FF3366;
+    --color-blue-elec:   #00D9FF;
+
+    /* Borders */
+    --border-heavy: 3px solid #000000;
+    --border-mid:   2px solid #000000;
+    --border-light: 1px solid #000000;
+    --border-gray:  1px solid #D4D4D4;
+
+    /* Shadows (hard offset, NO blur) */
+    --shadow-hard: 4px 4px 0px #000000;
+    --shadow-hard-lg: 6px 6px 0px #000000;
+
+    /* Typography */
+    --font-serif:  'EB Garamond', Georgia, serif;
+    --font-mono:   'JetBrains Mono', 'Courier New', monospace;
+    --font-sans:   'Inter', system-ui, sans-serif;
+
+    /* Spacing */
+    --space-xs:  8px;
+    --space-sm:  12px;
+    --space-md:  16px;
+    --space-lg:  24px;
+    --space-xl:  32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     RESET + BASE
+  ═══════════════════════════════════════════════════ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     LAYOUT HELPERS
+  ═══════════════════════════════════════════════════ */
+  .page-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+  }
+
+  .section {
+    margin-bottom: var(--space-3xl);
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 18px;
+    background: var(--color-neon-yellow);
+    border: 1px solid #000;
+    flex-shrink: 0;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #D4D4D4;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-md); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+  .flex-row { display: flex; align-items: flex-start; gap: var(--space-md); flex-wrap: wrap; }
+  .flex-col  { display: flex; flex-direction: column; gap: var(--space-md); }
+
+  /* ═══════════════════════════════════════════════════
+     HEADER PRINCIPAL
+  ═══════════════════════════════════════════════════ */
+  .site-header {
+    background: var(--color-bg-dark);
+    border-bottom: var(--border-heavy);
+    padding: var(--space-xl) var(--space-lg);
+    margin-bottom: var(--space-2xl);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .site-header::before {
+    content: 'SNCTVM';
+    position: absolute;
+    right: -20px;
+    top: -10px;
+    font-family: var(--font-serif);
+    font-size: 120px;
+    color: rgba(255,255,255,0.03);
+    user-select: none;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-lg);
+  }
+
+  .brand-wordmark {
+    font-family: var(--font-serif);
+    font-size: 48px;
+    font-weight: 400;
+    color: var(--color-text-white);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    border-bottom: 3px solid var(--color-neon-yellow);
+    padding-bottom: 4px;
+  }
+
+  .header-meta {
+    text-align: right;
+  }
+
+  .header-meta .doc-type {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .header-meta .doc-title {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--color-neon-yellow);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  .header-tagline {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-style: italic;
+    color: var(--color-text-muted);
+    margin-top: var(--space-sm);
+  }
+
+  /* ═══════════════════════════════════════════════════
+     NAV ÍNDICE
+  ═══════════════════════════════════════════════════ */
+  .toc-bar {
+    background: var(--color-bg-light);
+    border: var(--border-heavy);
+    box-shadow: var(--shadow-hard);
+    padding: var(--space-md) var(--space-lg);
+    margin-bottom: var(--space-2xl);
+    display: flex;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .toc-bar-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+
+  .toc-bar a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 150ms ease-out;
+  }
+
+  .toc-bar a:hover { border-bottom-color: var(--color-neon-yellow); }
+
+  /* ═══════════════════════════════════════════════════
+     CARDS
+  ═══════════════════════════════════════════════════ */
+  .card {
+    background: var(--color-bg-light);
+    border: var(--border-heavy);
+    padding: var(--space-lg);
+  }
+
+  .card-highlight {
+    background: var(--color-neon-yellow);
+    border: var(--border-heavy);
+    box-shadow: var(--shadow-hard);
+    padding: var(--space-lg);
+  }
+
+  .card-dark {
+    background: var(--color-bg-dark);
+    border: var(--border-heavy);
+    padding: var(--space-lg);
+    color: var(--color-text-white);
+  }
+
+  .card-shadowed {
+    background: var(--color-bg-light);
+    border: var(--border-heavy);
+    box-shadow: var(--shadow-hard);
+    padding: var(--space-lg);
+  }
+
+  .card-title {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-sm);
+  }
+
+  /* ═══════════════════════════════════════════════════
+     PALETA DE COLORES
+  ═══════════════════════════════════════════════════ */
+  .swatch-group { margin-bottom: var(--space-lg); }
+
+  .swatch-group-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-xs);
+  }
+
+  .swatches { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+
+  .swatch {
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .swatch-color {
+    height: 56px;
+    border: var(--border-mid);
+  }
+
+  .swatch-info {
+    padding: 6px 2px 0;
+  }
+
+  .swatch-name {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    display: block;
+    line-height: 1.3;
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-text-muted);
+    display: block;
+  }
+
+  /* Swatches específicos */
+  .sw-bg-dark     { background: #0A0A0A; }
+  .sw-bg-light    { background: #FAFAF9; }
+  .sw-bg-secondary{ background: #F5F5F4; }
+  .sw-text-black  { background: #000000; }
+  .sw-text-white  { background: #FAFAF9; border-color: #D4D4D4; }
+  .sw-text-muted  { background: #737373; }
+  .sw-text-disabled{ background: #D4D4D4; }
+  .sw-neon-yellow { background: #E8FF00; }
+  .sw-pink-shock  { background: #FF3366; }
+  .sw-blue-elec   { background: #00D9FF; }
+
+  /* ═══════════════════════════════════════════════════
+     TIPOGRAFÍA
+  ═══════════════════════════════════════════════════ */
+  .type-specimen {
+    background: var(--color-bg-light);
+    border: var(--border-heavy);
+    padding: var(--space-lg) var(--space-xl);
+    margin-bottom: var(--space-md);
+    position: relative;
+  }
+
+  .type-specimen .specimen-tag {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    background: var(--color-bg-secondary);
+    border: 1px solid #D4D4D4;
+    padding: 2px 6px;
+  }
+
+  .type-serif-headline {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #000;
+  }
+
+  .type-serif-medium {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #000;
+  }
+
+  .type-serif-italic {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-style: italic;
+    letter-spacing: -0.01em;
+    color: #000;
+  }
+
+  .type-mono-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #000;
+  }
+
+  .type-mono-body {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .type-sans-body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 400;
+    color: #000;
+    line-height: 1.6;
+  }
+
+  .type-sans-small {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .type-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-text-muted);
+    letter-spacing: 0.1em;
+    margin-top: var(--space-xs);
+    border-top: 1px dashed #D4D4D4;
+    padding-top: var(--space-xs);
+  }
+
+  /* ═══════════════════════════════════════════════════
+     BOTONES
+  ═══════════════════════════════════════════════════ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 100ms ease-out, box-shadow 100ms ease-out;
+    user-select: none;
+  }
+
+  /* PRIMARY — amarillo neón con sombra dura */
+  .btn-primary {
+    background: var(--color-neon-yellow);
+    color: #000000;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: var(--border-heavy);
+    box-shadow: var(--shadow-hard);
+    padding: 14px 20px;
+    border-radius: 0;
+  }
+
+  .btn-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000;
+  }
+
+  .btn-primary:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 #000;
+  }
+
+  /* SECONDARY — blanco con borde */
+  .btn-secondary {
+    background: var(--color-bg-light);
+    color: #000000;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: var(--border-mid);
+    padding: 14px 20px;
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-bg-secondary);
+  }
+
+  /* GHOST — transparente */
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid #D4D4D4;
+    padding: 14px 20px;
+  }
+
+  .btn-ghost:hover { color: #000; border-color: #000; }
+
+  /* DARK — negro inverso */
+  .btn-dark {
+    background: var(--color-bg-dark);
+    color: var(--color-text-white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: var(--border-heavy);
+    box-shadow: var(--shadow-hard);
+    padding: 14px 20px;
+  }
+
+  .btn-dark:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000;
+  }
+
+  .btn-danger {
+    background: var(--color-pink-shock);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: var(--border-heavy);
+    box-shadow: var(--shadow-hard);
+    padding: 14px 20px;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     INPUTS
+  ═══════════════════════════════════════════════════ */
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: var(--space-md);
+  }
+
+  .input-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #000;
+  }
+
+  .input-field {
+    background: transparent;
+    border: none;
+    border-bottom: var(--border-mid);
+    padding: 10px 0;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: #000;
+    outline: none;
+    transition: border-color 150ms ease-out;
+    width: 100%;
+  }
+
+  .input-field::placeholder { color: var(--color-text-muted); }
+
+  .input-field:focus {
+    border-bottom: 2px solid var(--color-neon-yellow);
+    outline: none;
+  }
+
+  .input-field-boxed {
+    background: var(--color-bg-secondary);
+    border: var(--border-mid);
+    padding: 12px 14px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: #000;
+    outline: none;
+    transition: border-color 150ms ease-out;
+    width: 100%;
+  }
+
+  .input-field-boxed::placeholder { color: var(--color-text-muted); }
+
+  .input-field-boxed:focus {
+    border: 2px solid var(--color-neon-yellow);
+    outline: none;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     BADGES
+  ═══════════════════════════════════════════════════ */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    border: var(--border-mid);
+  }
+
+  .badge-sm {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    height: 22px;
+  }
+
+  .badge-circle {
+    font-size: 11px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .badge-yellow { background: var(--color-neon-yellow); color: #000; }
+  .badge-pink   { background: var(--color-pink-shock);  color: #fff; }
+  .badge-blue   { background: var(--color-blue-elec);   color: #000; }
+  .badge-dark   { background: var(--color-bg-dark);     color: #fff; }
+  .badge-white  { background: var(--color-bg-light);    color: #000; }
+
+  /* ═══════════════════════════════════════════════════
+     SHADOWS — DEMOSTRACIÓN
+  ═══════════════════════════════════════════════════ */
+  .shadow-demo {
+    background: var(--color-bg-light);
+    border: var(--border-heavy);
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .shadow-demo-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .sh-4  { box-shadow: 4px 4px 0 #000; }
+  .sh-6  { box-shadow: 6px 6px 0 #000; }
+  .sh-neon { box-shadow: 4px 4px 0 var(--color-neon-yellow); }
+  .sh-none { /* sin sombra */ }
+
+  /* ═══════════════════════════════════════════════════
+     NAVEGACIÓN DEMO
+  ═══════════════════════════════════════════════════ */
+  .nav-demo {
+    background: var(--color-bg-light);
+    border: var(--border-heavy);
+    border-top: 3px solid #000;
+    padding: 0 var(--space-lg);
+    display: flex;
+    align-items: stretch;
+    height: 60px;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 var(--space-md);
+    cursor: pointer;
+    position: relative;
+  }
+
+  .nav-item .nav-icon {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .nav-item .nav-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    height: 2px;
+    width: 20px;
+    background: #D4D4D4;
+  }
+
+  .nav-item.active .nav-label { color: #000; font-weight: 700; }
+  .nav-item:not(.active) .nav-label { color: var(--color-text-muted); }
+
+  .nav-item.active::after {
+    width: 30px;
+    background: var(--color-neon-yellow);
+    border: 1px solid #000;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     PRODUCT CARD DEMO
+  ═══════════════════════════════════════════════════ */
+  .product-card {
+    background: var(--color-bg-light);
+    border: var(--border-heavy);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 100ms ease-out, box-shadow 100ms ease-out;
+  }
+
+  .product-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-hard);
+  }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--color-bg-secondary);
+    border-bottom: var(--border-heavy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    position: relative;
+  }
+
+  .product-img .badge-circle {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+
+  .product-info { padding: 14px; }
+
+  .product-price {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: block;
+  }
+
+  .product-name {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 4px;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .product-seller {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--color-text-muted);
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     USER PROFILE CARD DEMO
+  ═══════════════════════════════════════════════════ */
+  .profile-card {
+    background: var(--color-bg-dark);
+    border: var(--border-heavy);
+    box-shadow: var(--shadow-hard);
+    overflow: hidden;
+  }
+
+  .profile-header {
+    padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    position: relative;
+  }
+
+  .profile-accent-bar {
+    width: 3px;
+    height: 20px;
+    background: var(--color-neon-yellow);
+    border: 1px solid rgba(255,255,255,0.3);
+    position: absolute;
+    left: var(--space-lg);
+    top: var(--space-xl);
+  }
+
+  .profile-section-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding-left: 20px;
+    margin-bottom: var(--space-xs);
+  }
+
+  .profile-name {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--color-text-white);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    padding-left: 20px;
+  }
+
+  .profile-since {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-text-muted);
+    padding-left: 20px;
+    margin-top: 6px;
+  }
+
+  .profile-divider {
+    height: 2px;
+    background: rgba(255,255,255,0.08);
+    margin: 0 var(--space-lg);
+  }
+
+  .profile-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .profile-stat {
+    padding: var(--space-md) var(--space-lg);
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .profile-stat:last-child { border-right: none; }
+
+  .stat-value {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-neon-yellow);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     VOICE / COPY DEMOS
+  ═══════════════════════════════════════════════════ */
+  .copy-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+  }
+
+  .copy-bad {
+    background: #fff0f3;
+    border: 2px solid var(--color-pink-shock);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: 0;
+  }
+
+  .copy-good {
+    background: #f6ffe0;
+    border: 2px solid #7ab800;
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .copy-mark {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .copy-bad .copy-mark { color: var(--color-pink-shock); }
+  .copy-good .copy-mark { color: #7ab800; }
+
+  .copy-text {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #000;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     REGLAS DE ORO
+  ═══════════════════════════════════════════════════ */
+  .rule-item {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    border-bottom: 1px dashed #D4D4D4;
+    align-items: flex-start;
+  }
+
+  .rule-item:last-child { border-bottom: none; }
+
+  .rule-number {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-neon-yellow);
+    -webkit-text-stroke: 1px #000;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 40px;
+  }
+
+  .rule-content .rule-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .rule-content .rule-desc {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════════════════ */
+  .site-footer {
+    background: var(--color-bg-dark);
+    border-top: var(--border-heavy);
+    padding: var(--space-xl) var(--space-lg);
+    margin-top: var(--space-3xl);
+    color: var(--color-text-muted);
+  }
+
+  .footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    color: var(--color-text-white);
+    letter-spacing: -0.02em;
+  }
+
+  .footer-doc {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-align: right;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     UTILITIES
+  ═══════════════════════════════════════════════════ */
+  .separator-dashed {
+    border: none;
+    border-top: 2px dashed #D4D4D4;
+    margin: var(--space-lg) 0;
+  }
+
+  .separator-solid {
+    border: none;
+    border-top: 2px solid #000;
+    margin: var(--space-lg) 0;
+  }
+
+  .highlight-bar-left {
+    border-left: 4px solid var(--color-neon-yellow);
+    padding-left: var(--space-md);
+  }
+
+  .tag-rect {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: var(--border-mid);
+    padding: 2px 8px;
+    cursor: default;
+  }
+
+  .arrow-cta {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 150ms ease-out, gap 150ms ease-out;
+  }
+
+  .arrow-cta:hover { color: #000; gap: 14px; }
+
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .copy-compare { grid-template-columns: 1fr; }
+    .brand-wordmark { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <div class="brand-wordmark">SNCTVM</div>
+      <p class="header-tagline">Un mercado exclusivo como revista de arte underground<br>editada por un millonario con buen gusto y actitud despreocupada.</p>
+    </div>
+    <div class="header-meta">
+      <span class="doc-type">Documento interno</span>
+      <div class="doc-title">[GUÍA DE ESTÉTICA Y DISEÑO]</div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════
+     TOC
+══════════════════════════════════════════════════════ -->
+<div class="page-wrap">
+  <nav class="toc-bar">
+    <span class="toc-bar-label">Índice →</span>
+    <a href="#colores">Colores</a>
+    <a href="#tipografia">Tipografía</a>
+    <a href="#botones">Botones</a>
+    <a href="#cards">Cards</a>
+    <a href="#inputs">Inputs</a>
+    <a href="#badges">Badges</a>
+    <a href="#sombras">Sombras</a>
+    <a href="#navegacion">Navegación</a>
+    <a href="#componentes">Componentes</a>
+    <a href="#voz">Voz</a>
+    <a href="#reglas">Reglas</a>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════
+       CONCEPTO
+  ══════════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">Concepto principal</div>
+    <div class="grid-2">
+      <div class="card-highlight">
+        <div class="card-title">El aesthetic en una frase</div>
+        <p style="font-family: var(--font-serif); font-size: 24px; letter-spacing: -0.01em; line-height: 1.3;">
+          "Millonario excéntrico con buen gusto"
+        </p>
+        <p style="font-family: var(--font-sans); font-size: 13px; margin-top: 12px; line-height: 1.6;">
+          Sofisticado pero no corporativo. Exclusivo pero accesible. Artístico pero funcional.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">Palabras clave</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+          <span class="tag-rect">Contraste</span>
+          <span class="tag-rect">Estructura</span>
+          <span class="tag-rect">Statement</span>
+          <span class="tag-rect">Editorial</span>
+          <span class="tag-rect">Gráfico</span>
+          <span class="tag-rect">Exclusivo</span>
+          <span class="tag-rect">Underground-chic</span>
+          <span class="tag-rect">Minimalismo audaz</span>
+        </div>
+        <hr class="separator-dashed" style="margin: var(--space-md) 0;">
+        <p style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted);">
+          <strong style="color:#FF3366;">NO es:</strong> Pulido, corporativo, caótico, infantil, aburrido<br>
+          <strong style="color:#7ab800;">SÍ es:</strong> Editorial, dramático, con personalidad, memorable
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       PALETA
+  ══════════════════════════════════════════════════ -->
+  <section class="section" id="colores">
+    <div class="section-label">Paleta de colores</div>
+    <div class="card">
+      <div class="swatch-group">
+        <div class="swatch-group-label">Base — Backgrounds</div>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-color sw-bg-dark"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Negro profundo</span>
+              <span class="swatch-hex">#0A0A0A</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color sw-bg-light"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Blanco roto cálido</span>
+              <span class="swatch-hex">#FAFAF9</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color sw-bg-secondary"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Gris casi blanco</span>
+              <span class="swatch-hex">#F5F5F4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="separator-dashed">
+
+      <div class="swatch-group">
+        <div class="swatch-group-label">Texto</div>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-color sw-text-black"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Negro puro</span>
+              <span class="swatch-hex">#000000</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color sw-text-white"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Blanco (en oscuro)</span>
+              <span class="swatch-hex">#FAFAF9</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color sw-text-muted"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Gris medio</span>
+              <span class="swatch-hex">#737373</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color sw-text-disabled"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Gris claro</span>
+              <span class="swatch-hex">#D4D4D4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="separator-dashed">
+
+      <div class="swatch-group">
+        <div class="swatch-group-label">Accents — Statements (solo como accents, nunca fondos grandes)</div>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-color sw-neon-yellow"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Amarillo neón ★</span>
+              <span class="swatch-hex">#E8FF00</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color sw-pink-shock"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Rosa shocking</span>
+              <span class="swatch-hex">#FF3366</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color sw-blue-elec"></div>
+            <div class="swatch-info">
+              <span class="swatch-name">Azul eléctrico</span>
+              <span class="swatch-hex">#00D9FF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: var(--color-bg-dark); border: var(--border-mid); padding: var(--space-sm) var(--space-md); margin-top: var(--space-md);">
+        <p style="font-family: var(--font-mono); font-size: 11px; color: var(--color-neon-yellow); letter-spacing: 0.05em;">
+          ★ Regla: Los colores neón NUNCA se usan como fondos grandes. Solo accents estratégicos — bordes, badges, botones, highlights de 20-40px. Máximo 5-10% del área visible.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       TIPOGRAFÍA
+  ══════════════════════════════════════════════════ -->
+  <section class="section" id="tipografia">
+    <div class="section-label">Tipografía</div>
+
+    <div class="type-specimen">
+      <span class="specimen-tag">Títulos / Headlines — EB Garamond</span>
+      <div class="type-serif-headline">Marketplace exclusivo<br><em>para coleccionistas</em></div>
+      <div class="type-meta">font-family: EB Garamond · weight: 400–500 · size: 20–40sp · letter-spacing: -0.02em</div>
+    </div>
+
+    <div class="type-specimen">
+      <span class="specimen-tag">Labels / UI — JetBrains Mono</span>
+      <div class="type-mono-label">[CUENTA] · [CRÉDITOS] · INICIAR SESIÓN → · $1,250.00</div>
+      <div style="margin-top: 10px;">
+        <div class="type-mono-body">código de referencia: SNC-2024-1847 · "members only" · id: @usuario.123</div>
+      </div>
+      <div class="type-meta">font-family: JetBrains Mono · weight: 400–700 · size: 10–14sp · letter-spacing: 0.10–0.25em · uppercase</div>
+    </div>
+
+    <div class="type-specimen">
+      <span class="specimen-tag">Body text — Inter / Sans-serif</span>
+      <div class="type-sans-body">Descripción del producto. Texto corrido y subtítulos usan esta fuente por su claridad y neutralidad. Limpio, legible, sin distracciones.</div>
+      <div style="margin-top: 8px;">
+        <div class="type-sans-small">Nota secundaria, metadatos, seller info — tamaño pequeño en gris muted.</div>
+      </div>
+      <div class="type-meta">font-family: Inter · weight: 400–500 · size: 12–15sp · line-height: 1.5–1.6</div>
+    </div>
+
+    <div class="card" style="background: var(--color-bg-dark);">
+      <div style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-sm);">Reglas tipográficas</div>
+      <div class="flex-col" style="gap: 8px;">
+        <div class="highlight-bar-left" style="border-color: var(--color-neon-yellow);">
+          <p style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-white);">Máximo 2 familias tipográficas por pantalla</p>
+        </div>
+        <div class="highlight-bar-left" style="border-color: var(--color-neon-yellow);">
+          <p style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-white);">Títulos grandes → letter-spacing negativo (-0.02)</p>
+        </div>
+        <div class="highlight-bar-left" style="border-color: var(--color-neon-yellow);">
+          <p style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-white);">Labels UI → mayúsculas + letter-spacing positivo (0.15–0.25)</p>
+        </div>
+        <div class="highlight-bar-left" style="border-color: var(--color-neon-yellow);">
+          <p style="font-family: var(--font-mono); font-size: 12px; color: var(--color-text-white);">Serif para impacto · Mono para estructura · Sans para contenido</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       BOTONES
+  ══════════════════════════════════════════════════ -->
+  <section class="section" id="botones">
+    <div class="section-label">Botones</div>
+    <div class="card-shadowed">
+      <div class="grid-2" style="gap: var(--space-xl);">
+
+        <div>
+          <div class="card-title" style="margin-bottom: var(--space-sm);">Primario — CTA principal</div>
+          <button class="btn btn-primary">→ COMPRAR AHORA</button>
+          <div class="type-meta" style="margin-top: var(--space-sm);">
+            bg: #E8FF00 · texto: #000 mono bold · borde: 3px negro<br>
+            sombra: offset 4px sólida · padding: 14–16px horizontal<br>
+            hover: translate(-2,-2) sombra 6px · active: translate(4,4)
+          </div>
+        </div>
+
+        <div>
+          <div class="card-title" style="margin-bottom: var(--space-sm);">Secundario</div>
+          <button class="btn btn-secondary">VER DETALLES</button>
+          <div class="type-meta" style="margin-top: var(--space-sm);">
+            bg: #FAFAF9 · texto: #000 mono regular · borde: 2px negro<br>
+            sin sombra · hover: bg #F5F5F4
+          </div>
+        </div>
+
+        <div>
+          <div class="card-title" style="margin-bottom: var(--space-sm);">Ghost / Terciario</div>
+          <button class="btn btn-ghost">CANCELAR</button>
+          <div class="type-meta" style="margin-top: var(--space-sm);">
+            bg: transparente · texto: #737373 · borde: 1px gris<br>
+            hover: color negro, borde negro
+          </div>
+        </div>
+
+        <div>
+          <div class="card-title" style="margin-bottom: var(--space-sm);">Oscuro / Inverso</div>
+          <button class="btn btn-dark">INICIAR SESIÓN →</button>
+          <div class="type-meta" style="margin-top: var(--space-sm);">
+            bg: #0A0A0A · texto: #FAFAF9 mono bold · borde: 3px negro<br>
+            sombra: offset 4px · uso: sobre fondos claros
+          </div>
+        </div>
+
+        <div>
+          <div class="card-title" style="margin-bottom: var(--space-sm);">Danger / Alerta</div>
+          <button class="btn btn-danger">ELIMINAR</button>
+          <div class="type-meta" style="margin-top: var(--space-sm);">
+            bg: #FF3366 · texto: #fff mono bold · borde: 3px negro<br>
+            sombra: offset 4px · solo para acciones destructivas
+          </div>
+        </div>
+
+        <div>
+          <div class="card-title" style="margin-bottom: var(--space-sm);">Arrow CTA — texto</div>
+          <a class="arrow-cta">Ver todos los productos →</a>
+          <div class="type-meta" style="margin-top: var(--space-sm);">
+            sin borde · mono uppercase · gap animado en hover<br>
+            la flecha → como elemento gráfico recurrente
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       CARDS
+  ══════════════════════════════════════════════════ -->
+  <section class="section" id="cards">
+    <div class="section-label">Cards</div>
+    <div class="grid-3">
+
+      <div>
+        <div class="card">
+          <div class="card-title">Card Principal</div>
+          <p style="font-family: var(--font-serif); font-size: 20px; margin: 8px 0;">Título en Garamond</p>
+          <p style="font-family: var(--font-sans); font-size: 13px; color: var(--color-text-muted);">Descripción en sans-serif, legible y neutral para contenido corrido.</p>
+        </div>
+        <div class="type-meta" style="margin-top: 6px;">bg: #FAFAF9 · borde: 3px negro · border-radius: 0 (o máx 12dp) · sin sombra</div>
+      </div>
+
+      <div>
+        <div class="card-highlight">
+          <div class="card-title">Card Highlight</div>
+          <p style="font-family: var(--font-serif); font-size: 20px; margin: 8px 0;">Información importante</p>
+          <p style="font-family: var(--font-sans); font-size: 13px;">Créditos, stats destacados, valores clave.</p>
+        </div>
+        <div class="type-meta" style="margin-top: 6px;">bg: #E8FF00 · borde: 3px negro · sombra: offset 4px</div>
+      </div>
+
+      <div>
+        <div class="card-dark">
+          <div class="card-title" style="color: var(--color-text-muted);">Card Dark</div>
+          <p style="font-family: var(--font-serif); font-size: 20px; margin: 8px 0; color: var(--color-text-white);">Modo oscuro</p>
+          <p style="font-family: var(--font-sans); font-size: 13px; color: var(--color-text-muted);">Para headers de perfil, pantallas de login, y secciones de impacto.</p>
+        </div>
+        <div class="type-meta" style="margin-top: 6px;">bg: #0A0A0A · borde: 3px negro · texto: #FAFAF9</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       INPUTS
+  ══════════════════════════════════════════════════ -->
+  <section class="section" id="inputs">
+    <div class="section-label">Input Fields</div>
+    <div class="grid-2">
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom: var(--space-md);">Estilo underline (default)</div>
+        <div class="input-group">
+          <label class="input-label">Correo electrónico</label>
+          <input type="email" class="input-field" placeholder="usuario@email.com">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Contraseña</label>
+          <input type="password" class="input-field" placeholder="••••••••">
+        </div>
+        <div class="type-meta" style="margin-top: var(--space-sm);">
+          borde inferior: 2px negro · focus: 2px amarillo #E8FF00<br>
+          label: mono 10sp uppercase · placeholder: gris #737373
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom: var(--space-md);">Estilo boxed</div>
+        <div class="input-group">
+          <label class="input-label">Nombre de usuario</label>
+          <input type="text" class="input-field-boxed" placeholder="@tu_usuario">
+        </div>
+        <div class="input-group">
+          <label class="input-label">Descripción</label>
+          <textarea class="input-field-boxed" rows="3" placeholder="Describe el producto..." style="resize: vertical;"></textarea>
+        </div>
+        <div class="type-meta" style="margin-top: var(--space-sm);">
+          bg: #F5F5F4 · borde: 2px negro · focus: 2px amarillo<br>
+          sin border-radius
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       BADGES
+  ══════════════════════════════════════════════════ -->
+  <section class="section" id="badges">
+    <div class="section-label">Badges y notificaciones</div>
+    <div class="card">
+      <div class="flex-row" style="align-items: center; margin-bottom: var(--space-lg);">
+        <!-- Pills rectangulares -->
+        <span class="badge badge-sm badge-yellow">NUEVO</span>
+        <span class="badge badge-sm badge-pink">OFERTA</span>
+        <span class="badge badge-sm badge-blue">VERIFICADO</span>
+        <span class="badge badge-sm badge-dark">MEMBERS ONLY</span>
+        <span class="badge badge-sm badge-white">PENDIENTE</span>
+      </div>
+
+      <div class="flex-row" style="align-items: center;">
+        <!-- Círculos para conteo -->
+        <span class="badge badge-circle badge-yellow">3</span>
+        <span class="badge badge-circle badge-pink">!</span>
+        <span class="badge badge-circle badge-dark">7</span>
+        <span class="badge badge-circle badge-blue">✓</span>
+
+        <!-- Badge en contexto — con elemento padre -->
+        <div style="position: relative; display: inline-flex; margin-left: var(--space-lg);">
+          <button class="btn btn-secondary">MENSAJES</button>
+          <span class="badge badge-circle badge-pink" style="position: absolute; top: -10px; right: -10px; font-size: 9px; z-index: 1;">5</span>
+        </div>
+      </div>
+
+      <div class="type-meta" style="margin-top: var(--space-md);">
+        círculo: 26dp · borde: 2px negro · colores: #E8FF00 / #FF3366 · posición: top-right offset negativo<br>
+        pills: borde: 2px negro · mono bold 10sp · uppercase · padding: 2px 8px
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       SOMBRAS
+  ══════════════════════════════════════════════════ -->
+  <section class="section" id="sombras">
+    <div class="section-label">Sombras duras — sin blur</div>
+    <div class="card">
+      <p style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-bottom: var(--space-lg);">
+        REGLA ABSOLUTA: box-shadow SIN blur. Solo offset sólido. Efecto pop-art / Bauhaus.
+      </p>
+      <div class="flex-row" style="align-items: flex-end; gap: var(--space-xl); padding: var(--space-lg) 0;">
+
+        <div style="text-align: center;">
+          <div style="width: 80px; height: 60px; background: var(--color-bg-light); border: var(--border-heavy);"></div>
+          <div class="type-meta" style="margin-top: 8px; text-align: center;">sin sombra</div>
+        </div>
+
+        <div style="text-align: center;">
+          <div class="sh-4" style="width: 80px; height: 60px; background: var(--color-bg-light); border: var(--border-heavy);"></div>
+          <div class="type-meta" style="margin-top: 8px; text-align: center;">4px offset<br>box-shadow: 4px 4px 0 #000</div>
+        </div>
+
+        <div style="text-align: center;">
+          <div class="sh-6" style="width: 80px; height: 60px; background: var(--color-bg-light); border: var(--border-heavy);"></div>
+          <div class="type-meta" style="margin-top: 8px; text-align: center;">6px offset<br>box-shadow: 6px 6px 0 #000</div>
+        </div>
+
+        <div style="text-align: center;">
+          <div class="sh-neon" style="width: 80px; height: 60px; background: var(--color-bg-dark); border: var(--border-heavy);"></div>
+          <div class="type-meta" style="margin-top: 8px; text-align: center;">neon offset<br>box-shadow: 4px 4px 0 #E8FF00</div>
+        </div>
+
+        <div style="text-align: center;">
+          <button class="btn btn-primary">EJEMPLO</button>
+          <div class="type-meta" style="margin-top: 8px; text-align: center;">botón activo<br>sombra + hover lift</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       NAVEGACIÓN
+  ══════════════════════════════════════════════════ -->
+  <section class="section" id="navegacion">
+    <div class="section-label">Navigation Bar</div>
+    <div class="card-shadowed" style="padding: 0;">
+      <nav class="nav-demo">
+        <div class="nav-item active">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Inicio</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">🛒</span>
+          <span class="nav-label">Mercado</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">❤️</span>
+          <span class="nav-label">Guardados</span>
+        </div>
+        <div class="nav-item">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Cuenta</span>
+        </div>
+      </nav>
+    </div>
+    <div class="type-meta" style="margin-top: 8px;">
+      bg: #FAFAF9 · borde superior: 3px negro · altura: 56–64dp<br>
+      inactivo: texto gris + línea gris 2dp × 20dp · activo: texto negro bold + línea amarilla 2dp × 30dp
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       COMPONENTES COMPUESTOS
+  ══════════════════════════════════════════════════ -->
+  <section class="section" id="componentes">
+    <div class="section-label">Componentes compuestos</div>
+    <div class="grid-2">
+
+      <!-- Product cards -->
+      <div>
+        <div class="card-title" style="margin-bottom: var(--space-sm);">Lista de productos — grid 2 col</div>
+        <div class="grid-2">
+          <div class="product-card">
+            <div class="product-img">
+              👟
+              <span class="badge badge-circle badge-pink" style="font-size: 9px;">!</span>
+            </div>
+            <div class="product-info">
+              <span class="product-price">$2,450</span>
+              <span class="product-name">Nike Air Max '90</span>
+              <span class="product-seller">@sneakerhead.mx</span>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img">📷</div>
+            <div class="product-info">
+              <span class="product-price">$8,900</span>
+              <span class="product-name">Leica M6 TTL</span>
+              <span class="product-seller">@analog.co</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile card -->
+      <div>
+        <div class="card-title" style="margin-bottom: var(--space-sm);">Perfil de usuario</div>
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-accent-bar"></div>
+            <div class="profile-section-label">[CUENTA]</div>
+            <div class="profile-name">Alejandro V.</div>
+            <div class="profile-since">Member since 2024 · @alxv</div>
+          </div>
+          <div class="profile-divider"></div>
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <span class="stat-value">47</span>
+              <span class="stat-label">Ventas</span>
+            </div>
+            <div class="profile-stat">
+              <span class="stat-value">4.9</span>
+              <span class="stat-label">Rating</span>
+            </div>
+            <div class="profile-stat">
+              <span class="stat-value">$12k</span>
+              <span class="stat-label">Volumen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       VOZ DE MARCA
+  ══════════════════════════════════════════════════ -->
+  <section class="section" id="voz">
+    <div class="section-label">Voz de marca</div>
+    <div class="card">
+      <div class="flex-row" style="margin-bottom: var(--space-lg);">
+        <span class="tag-rect" style="background: var(--color-bg-dark); color: var(--color-text-white);">Directo</span>
+        <span class="tag-rect">No frío</span>
+        <span class="tag-rect" style="background: var(--color-neon-yellow);">Exclusivo</span>
+        <span class="tag-rect">No pretencioso</span>
+        <span class="tag-rect">Moderno</span>
+        <span class="tag-rect">No efímero</span>
+      </div>
+
+      <div class="copy-compare">
+        <div>
+          <div class="copy-bad"><span class="copy-mark">✗ Malo</span><span class="copy-text">Haz clic aquí para iniciar sesión</span></div>
+        </div>
+        <div>
+          <div class="copy-good"><span class="copy-mark">✓ Bueno</span><span class="copy-text">INICIAR SESIÓN →</span></div>
+        </div>
+        <div>
+          <div class="copy-bad"><span class="copy-mark">✗ Malo</span><span class="copy-text">Tu Cuenta Personal</span></div>
+        </div>
+        <div>
+          <div class="copy-good"><span class="copy-mark">✓ Bueno</span><span class="copy-text">[CUENTA]</span></div>
+        </div>
+        <div>
+          <div class="copy-bad"><span class="copy-mark">✗ Malo</span><span class="copy-text">Solo para miembros registrados de la plataforma</span></div>
+        </div>
+        <div>
+          <div class="copy-good"><span class="copy-mark">✓ Bueno</span><span class="copy-text">Members only</span></div>
+        </div>
+        <div>
+          <div class="copy-bad"><span class="copy-mark">✗ Malo</span><span class="copy-text">Por favor completa todos los campos</span></div>
+        </div>
+        <div>
+          <div class="copy-good"><span class="copy-mark">✓ Bueno</span><span class="copy-text">[CAMPOS REQUERIDOS]</span></div>
+        </div>
+      </div>
+
+      <hr class="separator-dashed">
+
+      <div class="highlight-bar-left">
+        <p style="font-family: var(--font-mono); font-size: 12px; line-height: 1.8;">
+          Usar <strong>[ ]</strong> para labels de sección · Mayúsculas para labels UI · Minúsculas para contenido · <strong>→</strong> como elemento gráfico recurrente
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       REGLAS DE ORO
+  ══════════════════════════════════════════════════ -->
+  <section class="section" id="reglas">
+    <div class="section-label">Reglas de oro — nunca romper</div>
+    <div class="card-shadowed">
+      <div class="rule-item">
+        <div class="rule-number">01</div>
+        <div class="rule-content">
+          <span class="rule-title">Alto contraste siempre</span>
+          <span class="rule-desc">Negro/blanco como base. Colores neón solo como accents estratégicos. Sin grises medios dominantes.</span>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-number">02</div>
+        <div class="rule-content">
+          <span class="rule-title">Bordes gruesos</span>
+          <span class="rule-desc">2–3px mínimo para elementos importantes. Nunca 1px en UI principal. El grosor da estructura y drama editorial.</span>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-number">03</div>
+        <div class="rule-content">
+          <span class="rule-title">Sin degradados</span>
+          <span class="rule-desc">Solo colores sólidos. Sin gradientes, sin glassmorphism, sin blur de fondo. Plano y directo.</span>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-number">04</div>
+        <div class="rule-content">
+          <span class="rule-title">Sombras sin blur</span>
+          <span class="rule-desc">box-shadow: X Y 0 #000. Offset duro o nada. El blur suaviza, aquí queremos impacto pop-art.</span>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-number">05</div>
+        <div class="rule-content">
+          <span class="rule-title">Max 2 familias por pantalla</span>
+          <span class="rule-desc">Serif (impacto) + Mono (estructura), o Mono + Sans (funcional). Nunca los tres juntos sin justificación.</span>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-number">06</div>
+        <div class="rule-content">
+          <span class="rule-title">Espaciado generoso</span>
+          <span class="rule-desc">Nunca amontonar elementos. El espacio en blanco es intencional y dramático. Secciones: 24–32px mínimo.</span>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-number">07</div>
+        <div class="rule-content">
+          <span class="rule-title">Asimetría intencional</span>
+          <span class="rule-desc">No todo centrado. Headers a la izquierda, elementos que "rompen" el grid sutilmente. Estructura clara pero no rígida.</span>
+        </div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-number">08</div>
+        <div class="rule-content">
+          <span class="rule-title">Color neón con moderación</span>
+          <span class="rule-desc">5–10% del área visible máximo. Si hay mucho amarillo, pierde su poder de statement. Úsalo para lo que importa.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       CHECKLIST
+  ══════════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="section-label">Checklist de diseño</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title" style="margin-bottom: var(--space-md);">Antes de considerar un diseño "terminado"</div>
+        <div class="flex-col" style="gap: 10px;">
+          <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">
+            <input type="checkbox" style="margin-top: 2px; accent-color: var(--color-neon-yellow); width: 14px; height: 14px;">
+            <span style="font-family: var(--font-mono); font-size: 11px;">¿Bordes negros gruesos en elementos principales?</span>
+          </label>
+          <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">
+            <input type="checkbox" style="margin-top: 2px; accent-color: var(--color-neon-yellow); width: 14px; height: 14px;">
+            <span style="font-family: var(--font-mono); font-size: 11px;">¿El contraste es suficientemente dramático?</span>
+          </label>
+          <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">
+            <input type="checkbox" style="margin-top: 2px; accent-color: var(--color-neon-yellow); width: 14px; height: 14px;">
+            <span style="font-family: var(--font-mono); font-size: 11px;">¿Colores neón usados estratégicamente (no saturan)?</span>
+          </label>
+          <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">
+            <input type="checkbox" style="margin-top: 2px; accent-color: var(--color-neon-yellow); width: 14px; height: 14px;">
+            <span style="font-family: var(--font-mono); font-size: 11px;">¿Jerarquía tipográfica clara (serif / mono / sans)?</span>
+          </label>
+          <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">
+            <input type="checkbox" style="margin-top: 2px; accent-color: var(--color-neon-yellow); width: 14px; height: 14px;">
+            <span style="font-family: var(--font-mono); font-size: 11px;">¿Espaciado generoso entre secciones?</span>
+          </label>
+          <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">
+            <input type="checkbox" style="margin-top: 2px; accent-color: var(--color-neon-yellow); width: 14px; height: 14px;">
+            <span style="font-family: var(--font-mono); font-size: 11px;">¿Las sombras son duras sin blur?</span>
+          </label>
+          <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">
+            <input type="checkbox" style="margin-top: 2px; accent-color: var(--color-neon-yellow); width: 14px; height: 14px;">
+            <span style="font-family: var(--font-mono); font-size: 11px;">¿Los botones tienen personalidad?</span>
+          </label>
+          <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer;">
+            <input type="checkbox" style="margin-top: 2px; accent-color: var(--color-neon-yellow); width: 14px; height: 14px;">
+            <span style="font-family: var(--font-mono); font-size: 11px;">¿Se siente como marca de millonario excéntrico?</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card-dark">
+        <div class="card-title" style="margin-bottom: var(--space-md); color: var(--color-text-muted);">Resumen del sistema</div>
+        <div class="flex-col" style="gap: var(--space-sm);">
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-neon-yellow);">Tipografías</span>
+            <p style="font-family: var(--font-sans); font-size: 12px; color: var(--color-text-muted); margin-top: 2px;">EB Garamond · JetBrains Mono · Inter</p>
+          </div>
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-neon-yellow);">Color primario</span>
+            <p style="font-family: var(--font-sans); font-size: 12px; color: var(--color-text-muted); margin-top: 2px;">#E8FF00 — Amarillo neón (accent)</p>
+          </div>
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-neon-yellow);">Base</span>
+            <p style="font-family: var(--font-sans); font-size: 12px; color: var(--color-text-muted); margin-top: 2px;">#0A0A0A / #FAFAF9 — Negro profundo / Blanco roto</p>
+          </div>
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-neon-yellow);">Bordes</span>
+            <p style="font-family: var(--font-sans); font-size: 12px; color: var(--color-text-muted); margin-top: 2px;">2–3px sólido negro · sin border-radius (o máx 12dp)</p>
+          </div>
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-neon-yellow);">Sombras</span>
+            <p style="font-family: var(--font-sans); font-size: 12px; color: var(--color-text-muted); margin-top: 2px;">box-shadow: 4px 4px 0 #000 — sin blur</p>
+          </div>
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-neon-yellow);">Referencia</span>
+            <p style="font-family: var(--font-sans); font-size: 12px; color: var(--color-text-muted); margin-top: 2px;">Kinfolk · Bauhaus · Pop Art · Streetwear indie</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-wrap -->
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">SNCTVM</div>
+      <p style="font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); margin-top: 6px; font-style: italic;">
+        "...como una revista de arte underground<br>editada por un millonario con buen gusto."
+      </p>
+    </div>
+    <div class="footer-doc">
+      <div style="color: var(--color-neon-yellow); font-weight: 700; letter-spacing: 0.15em; margin-bottom: 4px;">[GUÍA DE ESTÉTICA Y DISEÑO]</div>
+      <div style="color: var(--color-text-muted);">Versión 1.0 · Uso interno<br>
+      Adaptable: Android nativo · Web · Marketing</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
